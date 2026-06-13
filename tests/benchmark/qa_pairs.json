@@ -1,0 +1,32 @@
+[
+  {
+    "id": "chinook_001",
+    "question": "How many tracks are in the Jazz genre?",
+    "expected_sql": "SELECT COUNT(*) FROM tracks t JOIN genres g ON t.GenreId = g.GenreId WHERE g.Name = 'Jazz'",
+    "difficulty": "easy"
+  },
+  {
+    "id": "chinook_002",
+    "question": "List the names of all employees who are Sales Support Agents.",
+    "expected_sql": "SELECT FirstName, LastName FROM employees WHERE Title = 'Sales Support Agent'",
+    "difficulty": "easy"
+  },
+  {
+    "id": "chinook_003",
+    "question": "What is the total revenue generated from the USA?",
+    "expected_sql": "SELECT SUM(Total) FROM invoices WHERE BillingCountry = 'USA'",
+    "difficulty": "medium"
+  },
+  {
+    "id": "chinook_004",
+    "question": "Which artist has the most albums?",
+    "expected_sql": "SELECT ar.Name, COUNT(al.AlbumId) AS AlbumCount FROM artists ar JOIN albums al ON ar.ArtistId = al.ArtistId GROUP BY ar.Name ORDER BY AlbumCount DESC LIMIT 1",
+    "difficulty": "hard"
+  },
+  {
+    "id": "chinook_005",
+    "question": "Show the top 5 customers who have spent the most money, including their names and total spent.",
+    "expected_sql": "SELECT c.FirstName, c.LastName, SUM(i.Total) AS TotalSpent FROM customers c JOIN invoices i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId ORDER BY TotalSpent DESC LIMIT 5",
+    "difficulty": "medium"
+  }
+]
